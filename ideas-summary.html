@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -14,982 +14,770 @@
             line-height: 1.6;
         }
         .container { max-width: 1200px; margin: 0 auto; }
-        h1 {
-            font-size: 28px;
-            font-weight: 700;
-            margin-bottom: 6px;
-            color: #fff;
-        }
-        .subtitle {
-            color: #8b949e;
-            font-size: 15px;
-            margin-bottom: 32px;
-        }
-        .legend {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-        }
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 13px;
-            color: #8b949e;
-        }
-        .legend-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-        .dot-frontrunner { background: #3fb950; }
-        .dot-potential { background: #d29922; }
-        .dot-dropped { background: #f85149; }
-        .dot-tuck { background: #8b949e; }
-
-        /* Filter buttons */
-        .filters {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-        .filter-btn {
-            padding: 6px 14px;
-            border-radius: 20px;
-            border: 1px solid #30363d;
-            background: transparent;
-            color: #c9d1d9;
-            font-size: 13px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .filter-btn:hover { border-color: #58a6ff; color: #58a6ff; }
-        .filter-btn.active { background: #1f6feb; border-color: #1f6feb; color: #fff; }
-
-        /* Table */
-        .table-wrap {
-            overflow-x: auto;
-            overflow-y: auto;
-            max-height: calc(100vh - 220px);
-            border: 1px solid #21262d;
-            border-radius: 10px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 14px;
-        }
-        thead th {
-            background: #161b22;
-            padding: 14px 16px;
-            text-align: left;
-            font-weight: 600;
-            color: #c9d1d9;
-            border-bottom: 1px solid #21262d;
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            white-space: nowrap;
-        }
-        tbody tr {
-            border-bottom: 1px solid #21262d;
-            transition: background 0.15s;
-        }
+        h1 { font-size: 28px; font-weight: 700; margin-bottom: 6px; color: #fff; }
+        .subtitle { color: #8b949e; font-size: 15px; margin-bottom: 24px; }
+        .stats-bar { display: flex; gap: 24px; margin-bottom: 28px; flex-wrap: wrap; }
+        .stat { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #8b949e; }
+        .stat strong { color: #fff; font-size: 20px; }
+        .tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid #21262d; }
+        .tab-btn { padding: 10px 20px; border: none; background: transparent; color: #8b949e; font-size: 14px; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; }
+        .tab-btn:hover { color: #c9d1d9; }
+        .tab-btn.active { color: #58a6ff; border-bottom-color: #58a6ff; }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+        .shortlist-grid { display: flex; flex-direction: column; gap: 20px; }
+        .shortlist-card { background: #161b22; border: 1px solid #21262d; border-radius: 12px; padding: 24px; transition: border-color 0.2s; }
+        .shortlist-card:hover { border-color: #30363d; }
+        .card-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+        .card-rank { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(56,139,253,0.15); color: #58a6ff; font-weight: 700; font-size: 14px; flex-shrink: 0; }
+        .card-title-wrap { flex: 1; min-width: 200px; }
+        .card-title { font-size: 20px; font-weight: 700; color: #fff; }
+        .card-subtitle { font-size: 14px; color: #8b949e; margin-top: 2px; }
+        .card-badge { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; background: rgba(63,185,80,0.15); color: #3fb950; white-space: nowrap; }
+        .card-badge-tuck { background: rgba(139,148,158,0.15); color: #8b949e; }
+        .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+        .card-section h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #8b949e; margin-bottom: 6px; }
+        .card-section p, .card-section ul { font-size: 14px; color: #c9d1d9; }
+        .card-section ul { margin: 0; padding-left: 16px; }
+        .card-section li { margin-bottom: 2px; }
+        .card-combines { margin-top: 12px; padding: 8px 12px; background: rgba(56,139,253,0.06); border-radius: 8px; font-size: 13px; color: #8b949e; }
+        .card-combines strong { color: #58a6ff; }
+        .card-risk { color: #f85149; }
+        .card-mvp { margin-top: 12px; padding: 10px 14px; background: rgba(63,185,80,0.06); border: 1px solid rgba(63,185,80,0.15); border-radius: 8px; }
+        .card-mvp h4 { color: #3fb950; margin-bottom: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .card-mvp p { color: #c9d1d9; font-size: 14px; }
+        .table-wrap { overflow-x: auto; overflow-y: auto; max-height: calc(100vh - 260px); border: 1px solid #21262d; border-radius: 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        thead th { background: #161b22; padding: 14px 16px; text-align: left; font-weight: 600; color: #c9d1d9; border-bottom: 1px solid #21262d; position: sticky; top: 0; z-index: 10; white-space: nowrap; }
+        tbody tr { border-bottom: 1px solid #21262d; transition: background 0.15s; }
         tbody tr:hover { background: #161b22; }
-        tbody td {
-            padding: 14px 16px;
-            vertical-align: top;
-        }
-        .idea-name {
-            font-weight: 600;
-            color: #fff;
-            white-space: nowrap;
-        }
+        tbody td { padding: 14px 16px; vertical-align: top; }
+        .idea-name { font-weight: 600; color: #fff; white-space: nowrap; }
         .one-liner { color: #8b949e; font-size: 13px; margin-top: 2px; }
-        .badge {
-            display: inline-block;
-            padding: 2px 10px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 600;
-            white-space: nowrap;
-        }
+        .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; }
         .badge-frontrunner { background: rgba(63,185,80,0.15); color: #3fb950; }
         .badge-potential { background: rgba(210,153,34,0.15); color: #d29922; }
         .badge-dropped { background: rgba(248,81,73,0.1); color: #f85149; }
         .badge-tuck { background: rgba(139,148,158,0.15); color: #8b949e; }
-
-        .category-tag {
-            display: inline-block;
-            padding: 2px 8px;
-            border-radius: 8px;
-            font-size: 11px;
-            background: rgba(56,139,253,0.1);
-            color: #58a6ff;
-            margin-top: 4px;
-        }
+        .badge-top5 { background: rgba(56,139,253,0.15); color: #58a6ff; }
+        .category-tag { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 11px; background: rgba(56,139,253,0.1); color: #58a6ff; margin-top: 4px; }
         .pros { color: #3fb950; }
         .cons { color: #f85149; }
         .market { color: #d2a8ff; }
         .effort { color: #79c0ff; }
-        td ul {
-            margin: 0;
-            padding-left: 16px;
-        }
+        td ul { margin: 0; padding-left: 16px; }
         td li { margin-bottom: 2px; }
-
-        /* Highlight row */
         tr.frontrunner-row { background: rgba(63,185,80,0.04); }
-
-        /* Section divider */
-        .section-title {
-            font-size: 20px;
-            font-weight: 700;
-            margin: 48px 0 8px;
-            color: #fff;
-        }
-        .section-subtitle {
-            color: #8b949e;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-
-        /* Responsive */
+        .filters { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+        .filter-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid #30363d; background: transparent; color: #c9d1d9; font-size: 13px; cursor: pointer; transition: all 0.2s; }
+        .filter-btn:hover { border-color: #58a6ff; color: #58a6ff; }
+        .filter-btn.active { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+        .cluster-tag { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 11px; background: rgba(210,168,255,0.1); color: #d2a8ff; }
         @media (max-width: 768px) {
             body { padding: 20px 12px; }
             h1 { font-size: 22px; }
+            .card-grid { grid-template-columns: 1fr; }
             table { font-size: 13px; }
             thead th, tbody td { padding: 10px; }
+            .stats-bar { gap: 16px; }
         }
-
-        /* Footer */
-        .footer {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #21262d;
-            color: #484f58;
-            font-size: 13px;
-            text-align: center;
-        }
+        .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #21262d; color: #484f58; font-size: 13px; text-align: center; }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>Side Project Ideas — Brainstorm Summary</h1>
         <p class="subtitle">Compiled from brainstorm sessions • May 2–4, 2026</p>
-
-        <div class="legend">
-            <div class="legend-item"><span class="legend-dot dot-frontrunner"></span> Frontrunner</div>
-            <div class="legend-item"><span class="legend-dot dot-potential"></span> Has Potential</div>
-            <div class="legend-item"><span class="legend-dot dot-dropped"></span> Dropped</div>
-            <div class="legend-item"><span class="legend-dot dot-tuck"></span> Belongs in Tuck</div>
+        <div class="stats-bar">
+            <div class="stat"><strong>5</strong> shortlist concepts</div>
+            <div class="stat"><strong>8</strong> cluster themes</div>
+            <div class="stat"><strong>29</strong> original ideas archived</div>
+        </div>
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="shortlist">Shortlist</button>
+            <button class="tab-btn" data-tab="clusters">Clusters</button>
+            <button class="tab-btn" data-tab="archive">Archive</button>
         </div>
 
-        <div class="filters">
-            <button class="filter-btn active" data-filter="all">All Ideas</button>
-            <button class="filter-btn" data-filter="frontrunner">Frontrunner</button>
-            <button class="filter-btn" data-filter="potential">Has Potential</button>
-            <button class="filter-btn" data-filter="dropped">Dropped</button>
-        </div>
+        <!-- ======================== SHORTLIST ======================== -->
+        <div class="tab-panel active" id="panel-shortlist">
+            <div class="shortlist-grid">
 
-        <div class="table-wrap">
-            <table id="ideas-table">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Idea</th>
-                        <th>Status</th>
-                        <th>What It Does</th>
-                        <th>Why It's Compelling</th>
-                        <th>Why It's Risky / Why Dropped</th>
-                        <th>Market</th>
-                        <th>Monetization</th>
-                        <th>MVP Effort</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- 1 -->
-                    <tr class="frontrunner-row" data-status="frontrunner">
-                        <td>1</td>
-                        <td>
-                            <div class="idea-name">Emotional Release / Safe Vent App</div>
-                            <div class="one-liner">Instant, private emotional pressure valve</div>
-                            <div class="category-tag">Mental Health / Wellness</div>
-                        </td>
-                        <td><span class="badge badge-frontrunner">★ Frontrunner</span></td>
-                        <td>One-tap voice vent, virtual smash mode, type-into-the-void, mood shift — lets you express raw emotion privately in under 5 minutes with zero trace.</td>
-                        <td>
+                <!-- 1. InCase -->
+                <div class="shortlist-card">
+                    <div class="card-header">
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <span class="card-rank">1</span>
+                            <div class="card-title-wrap">
+                                <div class="card-title">InCase</div>
+                                <div class="card-subtitle">Family continuity planner + trusted check-in system</div>
+                            </div>
+                        </div>
+                        <span class="card-badge">High Potential / Top 5</span>
+                    </div>
+                    <div class="card-combines"><strong>Combines:</strong> Legacy Vault + parts of What Did We Decide? + Ghosted or Busy? + SubSense/What's That Charge? concepts</div>
+                    <div class="card-grid">
+                        <div class="card-section">
+                            <h4>Problem</h4>
+                            <p>Families often do not know where critical accounts, policies, documents, devices, benefits, and instructions live when someone is unavailable or something happens.</p>
+                        </div>
+                        <div class="card-section">
+                            <h4>What It Does</h4>
+                            <p>Guided setup helps users build a life map across banking, insurance, investments, work benefits, home, legal docs, digital access, family care, and pets. The app stores references and instructions, not passwords. Monthly reviews help users confirm their password manager, vault, legal docs, and trusted contacts are current. If the user becomes unreachable after multiple safe check-ins and grace steps, trusted contacts receive the appropriate handoff instructions.</p>
+                        </div>
+                        <div class="card-section">
+                            <h4>Why It Matters</h4>
+                            <ul class="pros">
+                                <li>Peace of mind for families</li>
+                                <li>High willingness to pay</li>
+                                <li>Meaningful mission</li>
+                                <li>Avoids asking users to store sensitive secrets in a new app</li>
+                            </ul>
+                        </div>
+                        <div class="card-section">
+                            <h4>Key Risks</h4>
+                            <ul class="card-risk">
+                                <li>Trust and security posture</li>
+                                <li>Legal boundaries</li>
+                                <li>False-trigger handling</li>
+                                <li>Privacy architecture</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-mvp">
+                        <h4>MVP Wedge</h4>
+                        <p>Guided onboarding + monthly continuity review + trusted contacts + emergency handoff packet.</p>
+                    </div>
+                </div>
+
+                <!-- 2. Safe Vent -->
+                <div class="shortlist-card">
+                    <div class="card-header">
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <span class="card-rank">2</span>
+                            <div class="card-title-wrap">
+                                <div class="card-title">Safe Vent</div>
+                                <div class="card-subtitle">Private emotional release + reset app</div>
+                            </div>
+                        </div>
+                        <span class="card-badge">High Potential / Top 5</span>
+                    </div>
+                    <div class="card-combines"><strong>Combines:</strong> Emotional Release / Safe Vent App + Mood Queue + light reset activity suggestions</div>
+                    <div class="card-grid">
+                        <div class="card-section">
+                            <h4>Problem</h4>
+                            <p>People have moments of anger, stress, or emotional overload and need a safe private place to release it immediately.</p>
+                        </div>
+                        <div class="card-section">
+                            <h4>What It Does</h4>
+                            <p>One-tap voice vent, type-into-the-void, virtual release modes, then gentle reset options based on current mood.</p>
+                        </div>
+                        <div class="card-section">
+                            <h4>Why It Matters</h4>
                             <ul class="pros">
                                 <li>Universal need — everyone has these moments</li>
                                 <li>No competition in digital/immediate/expressive space</li>
                                 <li>Works at the exact moment of pain</li>
-                                <li>Two strong markets: workplace + schools</li>
                                 <li>Real impact — especially for students</li>
-                                <li>Came from a personal itch held for years</li>
                             </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Emotional design is make-or-break (must feel cathartic, not silly)</li>
-                                <li>Trust/privacy is existential (zero-knowledge required)</li>
-                                <li>Crisis edge cases with minors need psychologist input</li>
-                                <li>COPPA/FERPA compliance for school market</li>
-                                <li>First impression decides everything</li>
+                        </div>
+                        <div class="card-section">
+                            <h4>Key Risks</h4>
+                            <ul class="card-risk">
+                                <li>Emotional design quality is make-or-break</li>
+                                <li>Mental-health-adjacent boundaries</li>
+                                <li>Privacy / zero-knowledge required</li>
+                                <li>Crisis edge cases with minors</li>
                             </ul>
-                        </td>
-                        <td class="market">B2C (individuals), B2B (workplace wellness, schools, EAPs)</td>
-                        <td>Freemium, per-employee SaaS, per-student site license, mental health partnerships. <strong>No ads ever.</strong></td>
-                        <td class="effort">Medium-High — emotional design, sound/haptic engineering, AI tone, privacy architecture</td>
-                    </tr>
-                    <!-- 2 -->
-                    <tr data-status="potential">
-                        <td>2</td>
-                        <td>
-                            <div class="idea-name">Legacy Vault</div>
-                            <div class="one-liner">Digital afterlife vault + dead man's switch</div>
-                            <div class="category-tag">Legacy / Security</div>
-                        </td>
-                        <td><span class="badge badge-potential">Has Potential</span></td>
-                        <td>Set up encrypted vaults with messages, passwords, docs for loved ones. Dead man's switch triggers release if you stop checking in. Trusted contacts get access through key fragments.</td>
-                        <td>
+                        </div>
+                    </div>
+                    <div class="card-mvp">
+                        <h4>MVP Wedge</h4>
+                        <p>Express → release → reset in under five minutes.</p>
+                    </div>
+                </div>
+
+                <!-- 3. PickWise -->
+                <div class="shortlist-card">
+                    <div class="card-header">
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <span class="card-rank">3</span>
+                            <div class="card-title-wrap">
+                                <div class="card-title">PickWise</div>
+                                <div class="card-subtitle">Decision helper for everyday choices</div>
+                            </div>
+                        </div>
+                        <span class="card-badge">High Potential / Top 5</span>
+                    </div>
+                    <div class="card-combines"><strong>Combines:</strong> Pick For Me + Just Tell Me + Should I? + Should I Buy This? + Rewatch or Skip? + Group Call</div>
+                    <div class="card-grid">
+                        <div class="card-section">
+                            <h4>Problem</h4>
+                            <p>People waste time over small decisions because options are endless and recommendations are noisy.</p>
+                        </div>
+                        <div class="card-section">
+                            <h4>What It Does</h4>
+                            <p>User shares 2–3 options or a simple decision. App gives one confident recommendation with short reasoning.</p>
+                        </div>
+                        <div class="card-section">
+                            <h4>Why It Matters</h4>
                             <ul class="pros">
-                                <li>Almost zero competition</li>
-                                <li>Strong willingness to pay (peace of mind)</li>
-                                <li>Once set up, users never leave</li>
-                                <li>Meaningful mission behind it</li>
-                                <li>Enterprise angle (employee offboarding)</li>
+                                <li>Decision fatigue is real and universal</li>
+                                <li>Daily habit potential</li>
+                                <li>Natural affiliate monetization</li>
+                                <li>Simple, satisfying concept</li>
                             </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Trust is THE barrier — holding most sensitive data imaginable</li>
-                                <li>Even big firms get breached; why trust a new app?</li>
-                                <li>Uncomfortable to market (death planning)</li>
-                                <li>Most people procrastinate on this forever</li>
+                        </div>
+                        <div class="card-section">
+                            <h4>Key Risks</h4>
+                            <ul class="card-risk">
+                                <li>Recommendation quality</li>
+                                <li>Differentiation from generic AI chat</li>
+                                <li>Affiliate trust concerns</li>
                             </ul>
-                        </td>
-                        <td class="market">B2C (individuals, families), B2B (estate planning, life insurance, enterprise)</td>
-                        <td>Subscription ($4.99/mo), family plans, estate planning affiliates</td>
-                        <td class="effort">High — encryption, key splitting, compliance, trust architecture</td>
-                    </tr>
-                    <!-- 3 -->
-                    <tr data-status="potential">
-                        <td>3</td>
-                        <td>
-                            <div class="idea-name">Outgrown</div>
-                            <div class="one-liner">Kid stuff marketplace by age &amp; size</div>
-                            <div class="category-tag">Marketplace / Parenting</div>
-                        </td>
-                        <td><span class="badge badge-potential">Has Potential</span></td>
-                        <td>Parents list outgrown kid items organized by age/size. Buyers filter by their child's current stage. Bundle model, structured listings, built-in payment with escrow.</td>
-                        <td>
+                        </div>
+                    </div>
+                    <div class="card-mvp">
+                        <h4>MVP Wedge</h4>
+                        <p>"I'm choosing between these 3 — tell me what to pick."</p>
+                    </div>
+                </div>
+
+                <!-- 4. Outgrown -->
+                <div class="shortlist-card">
+                    <div class="card-header">
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <span class="card-rank">4</span>
+                            <div class="card-title-wrap">
+                                <div class="card-title">Outgrown</div>
+                                <div class="card-subtitle">Parent-to-parent lifecycle marketplace</div>
+                            </div>
+                        </div>
+                        <span class="card-badge">High Potential / Top 5</span>
+                    </div>
+                    <div class="card-combines"><strong>Combines:</strong> Outgrown + Didn't I Already Buy This? + Same Vibe, Less Money + Gift Genie concepts</div>
+                    <div class="card-grid">
+                        <div class="card-section">
+                            <h4>Problem</h4>
+                            <p>Parents constantly buy, store, and dispose of kid items as children move through ages, sizes, seasons, and stages.</p>
+                        </div>
+                        <div class="card-section">
+                            <h4>What It Does</h4>
+                            <p>Helps parents sell outgrown items, buy stage-appropriate bundles, and understand what they need next.</p>
+                        </div>
+                        <div class="card-section">
+                            <h4>Why It Matters</h4>
                             <ul class="pros">
                                 <li>Constant demand — kids outgrow things weekly</li>
                                 <li>Circular economy / sustainability angle</li>
                                 <li>Saves parents hundreds per year</li>
                                 <li>Hyper-organized vs. Craigslist/FB chaos</li>
                             </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Risk of becoming another Craigslist with fraud</li>
-                                <li>Marketplace chicken-and-egg (supply/demand balance)</li>
-                                <li>Parents churn when kids stop growing</li>
-                                <li>Local density matters — hard to scale initially</li>
+                        </div>
+                        <div class="card-section">
+                            <h4>Key Risks</h4>
+                            <ul class="card-risk">
+                                <li>Marketplace chicken-and-egg</li>
+                                <li>Fraud / moderation</li>
+                                <li>Local density</li>
                             </ul>
-                        </td>
-                        <td class="market">B2C (parents), local communities</td>
-                        <td>Transaction fees (10%), promoted listings, local brand partnerships</td>
-                        <td class="effort">Medium — standard marketplace build, payment integration, moderation</td>
-                    </tr>
-                    <!-- 4 -->
-                    <tr data-status="dropped">
-                        <td>4</td>
-                        <td>
-                            <div class="idea-name">Pick For Me</div>
-                            <div class="one-liner">Mood-based streaming / food / activity recommender</div>
-                            <div class="category-tag">Entertainment / Decision</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Input your mood and context → get one cross-platform recommendation for what to watch, eat, or do. "Help me pick" mode for comparing 2-3 options using aggregated reviews.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Wide surface area, daily habit potential</li>
-                                <li>Affiliate monetization is natural</li>
-                                <li>Decision fatigue is real and universal</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Didn't spark a gut reaction</li>
-                                <li>Google TV, Apple TV, JustWatch play adjacent</li>
-                                <li>Getting recommendations actually good is hard</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Freemium, affiliate links, sponsored placements</td>
-                        <td class="effort">Medium</td>
-                    </tr>
-                    <!-- 5 -->
-                    <tr data-status="dropped">
-                        <td>5</td>
-                        <td>
-                            <div class="idea-name">Should I?</div>
-                            <div class="one-liner">Crowdsourced quick-opinion polls</div>
-                            <div class="category-tag">Social / Decision</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Post a quick question with options (photos, links, text). Get anonymous community votes + AI analysis in under 60 seconds. Tinder-style swiping for voters.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Easiest MVP of all ideas</li>
-                                <li>Built-in viral/social mechanics</li>
-                                <li>Dopamine loop for voters</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Community chicken-and-egg problem</li>
-                                <li>Didn't feel big enough</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Brand partnerships, affiliate links, premium tier</td>
-                        <td class="effort">Low</td>
-                    </tr>
-                    <!-- 6 -->
-                    <tr data-status="dropped">
-                        <td>6</td>
-                        <td>
-                            <div class="idea-name">SubSense</div>
-                            <div class="one-liner">Subscription usage intelligence</div>
-                            <div class="category-tag">Finance / Utility</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Auto-detect all recurring charges, track actual usage, monthly report on wasted subscriptions, suggest cancellations or cheaper alternatives.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Instant tangible value</li>
-                                <li>Strong monetization (affiliates + B2B)</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Rocket Money / Truebill already here</li>
-                                <li>Bank API integration is complex</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C, B2B (market research)</td>
-                        <td>Affiliates, premium tier, anonymized data</td>
-                        <td class="effort">High</td>
-                    </tr>
-                    <!-- 7 -->
-                    <tr data-status="dropped">
-                        <td>7</td>
-                        <td>
-                            <div class="idea-name">Split the Blame</div>
-                            <div class="one-liner">Household chore fairness tracker</div>
-                            <div class="category-tag">Household / Social</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Track who does what around the house. When the "I always do the dishes" argument happens, open the app — just receipts.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Funny, relatable, shareable concept</li>
-                                <li>Viral potential</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Requires manual logging — people stop</li>
-                                <li>Could cause more fights than it solves</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Freemium</td>
-                        <td class="effort">Low</td>
-                    </tr>
-                    <!-- 8 -->
-                    <tr data-status="dropped">
-                        <td>8</td>
-                        <td>
-                            <div class="idea-name">Leave By</div>
-                            <div class="one-liner">Smart "time to go" nudge</div>
-                            <div class="category-tag">Productivity / Utility</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Knows your calendar, prep time, live traffic, and weather. Tells you exactly when to leave — not a reminder, a smart context-aware nudge.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Zero new behavior required (reads your calendar)</li>
-                                <li>Passive and automatic</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Felt too small / utility</li>
-                                <li>Google Maps partially does this</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Premium subscription</td>
-                        <td class="effort">Medium</td>
-                    </tr>
-                    <!-- 9 -->
-                    <tr data-status="dropped">
-                        <td>9</td>
-                        <td>
-                            <div class="idea-name">Who's Cheaper?</div>
-                            <div class="one-liner">Real-time price comparison at the shelf</div>
-                            <div class="category-tag">Shopping / Utility</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Scan a barcode or snap a photo in-store. Instantly see if it's cheaper at Amazon, Walmart, Costco, Target, or the store next door.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Natural trigger (about to spend money)</li>
-                                <li>Instant value, no habit needed</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Several apps already do this</li>
-                                <li>Retailer API access is difficult</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Affiliate links</td>
-                        <td class="effort">Medium</td>
-                    </tr>
-                    <!-- 10 -->
-                    <tr data-status="dropped">
-                        <td>10</td>
-                        <td>
-                            <div class="idea-name">Same Vibe, Less Money</div>
-                            <div class="one-liner">Visual dupe finder for expensive products</div>
-                            <div class="category-tag">Shopping / Fashion</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Share a link or photo of something expensive → app finds visually similar alternatives at lower price points.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Dupe culture is already massive on TikTok</li>
-                                <li>Natural trigger (want something, can't justify price)</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>TikTok creators already fill this gap manually</li>
-                                <li>Visual matching accuracy is hard</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Affiliate links</td>
-                        <td class="effort">Medium-High (AI visual matching)</td>
-                    </tr>
-                    <!-- 11 -->
-                    <tr data-status="dropped">
-                        <td>11</td>
-                        <td>
-                            <div class="idea-name">Is It Just Me?</div>
-                            <div class="one-liner">Anonymous local pulse check</div>
-                            <div class="category-tag">Local / Utility</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Is my internet slow or is it everyone? Is that pothole reported? Is the restaurant busy? Hyperlocal, anonymous, real-time signal aggregation.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Daily trigger (annoyed about something)</li>
-                                <li>Passive data collection possible</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Nextdoor, Twitter, DownDetector fill this loosely</li>
-                                <li>Needs critical mass per neighborhood</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C, local businesses</td>
-                        <td>Local ads, premium features</td>
-                        <td class="effort">Medium</td>
-                    </tr>
-                    <!-- 12 -->
-                    <tr data-status="dropped">
-                        <td>12</td>
-                        <td>
-                            <div class="idea-name">Just Tell Me</div>
-                            <div class="one-liner">One answer, no top-10 lists</div>
-                            <div class="category-tag">Search / Utility</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Ask a product/recommendation question → get ONE answer with a 2-sentence reason. No lists, no ads, no content-farm results.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Google fatigue is real</li>
-                                <li>Simple and satisfying concept</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Getting recommendations actually right is very hard</li>
-                                <li>AI chatbots are moving into this space</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Affiliate links, premium</td>
-                        <td class="effort">Medium</td>
-                    </tr>
-                    <!-- 13 -->
-                    <tr data-status="dropped">
-                        <td>13</td>
-                        <td>
-                            <div class="idea-name">Cancellation Bomb</div>
-                            <div class="one-liner">One-tap subscription canceller</div>
-                            <div class="category-tag">Finance / Utility</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Pick a subscription, tap cancel. App handles the emails, forms, phone calls, and retention specialist runarounds for you.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Rage-driven activation (download mid-anger)</li>
-                                <li>Willingness to pay is high in the moment</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Legal complexity per provider</li>
-                                <li>Truebill / Rocket Money adjacent</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Per-cancellation fee or subscription</td>
-                        <td class="effort">High (legal, per-provider integrations)</td>
-                    </tr>
-                    <!-- 14 -->
-                    <tr data-status="dropped">
-                        <td>14</td>
-                        <td>
-                            <div class="idea-name">Plate Check</div>
-                            <div class="one-liner">Instant used car gut check</div>
-                            <div class="category-tag">Automotive / Utility</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Enter plate or VIN → get accident history, recalls, fair market price, and red/yellow/green trust score in 5 seconds. Fast gut check, not a full report.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>High-stakes moment, clear trigger</li>
-                                <li>Simpler than Carfax</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Carfax / AutoCheck dominate</li>
-                                <li>Niche use case, infrequent need</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Per-check fee, premium tier</td>
-                        <td class="effort">Medium (data source licensing)</td>
-                    </tr>
-                    <!-- 15 -->
-                    <tr data-status="dropped">
-                        <td>15</td>
-                        <td>
-                            <div class="idea-name">Owe You One</div>
-                            <div class="one-liner">Favor ledger — track social debts</div>
-                            <div class="category-tag">Social / Relationships</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Track informal favors people do for you. Gentle nudges to reciprocate. "Sarah helped you move 3 months ago — do something nice for her."</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Emotionally resonant concept</li>
-                                <li>Makes you a better friend</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Requires manual logging — people stop</li>
-                                <li>Can feel transactional</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Freemium</td>
-                        <td class="effort">Low</td>
-                    </tr>
-                    <!-- 16 -->
-                    <tr data-status="tuck">
-                        <td>16</td>
-                        <td>
-                            <div class="idea-name">Where Was That?</div>
-                            <div class="one-liner">Recommendation saver from conversations</div>
-                            <div class="category-tag">Productivity</div>
-                        </td>
-                        <td><span class="badge badge-tuck">Belongs in Tuck</span></td>
-                        <td>One place to dump every recommendation anyone gives you — restaurants, shows, books — by voice, text, or screenshot. Recall by who told you and when.</td>
-                        <td>
+                        </div>
+                    </div>
+                    <div class="card-mvp">
+                        <h4>MVP Wedge</h4>
+                        <p>Hyperlocal kid bundles by age/size/stage.</p>
+                    </div>
+                </div>
+
+                <!-- 5. Tuck Recall Layer -->
+                <div class="shortlist-card">
+                    <div class="card-header">
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <span class="card-rank">5</span>
+                            <div class="card-title-wrap">
+                                <div class="card-title">Tuck Recall Layer</div>
+                                <div class="card-subtitle">Recommendation and memory layer inside Tuck</div>
+                            </div>
+                        </div>
+                        <span class="card-badge card-badge-tuck">Belongs in Tuck / Top 5</span>
+                    </div>
+                    <div class="card-combines"><strong>Combines:</strong> Where Was That? + parts of What Did We Decide? + Ghosted or Busy?</div>
+                    <div class="card-grid">
+                        <div class="card-section">
+                            <h4>Problem</h4>
+                            <p>People save recommendations, decisions, links, screenshots, and conversations but cannot retrieve them when needed.</p>
+                        </div>
+                        <div class="card-section">
+                            <h4>What It Does</h4>
+                            <p>Adds richer capture and recall flows to Tuck for recommendations, decisions, reminders, and "things I'll need later."</p>
+                        </div>
+                        <div class="card-section">
+                            <h4>Why It Matters</h4>
                             <ul class="pros">
                                 <li>Universal pain point</li>
                                 <li>Simple and useful</li>
+                                <li>Extends existing Tuck value</li>
                             </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>This IS what Tuck does — not a separate app</li>
+                        </div>
+                        <div class="card-section">
+                            <h4>Key Risks</h4>
+                            <ul class="card-risk">
+                                <li>Scope creep</li>
+                                <li>Overlap with existing Tuck backlog</li>
                             </ul>
-                        </td>
-                        <td class="market">—</td>
-                        <td>Feature within Tuck</td>
-                        <td class="effort">Low (Tuck enhancement)</td>
-                    </tr>
-                    <!-- 17 -->
-                    <tr data-status="dropped">
-                        <td>17</td>
-                        <td>
-                            <div class="idea-name">Fridge Run</div>
-                            <div class="one-liner">Track food, expiry dates, recipes</div>
-                            <div class="category-tag">Food / Household</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Snap a photo of your fridge or scan receipts. Tracks what you have, estimates expiry, suggests recipes using what's about to go bad, builds grocery lists.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Everyone wastes food and feels guilty</li>
-                                <li>Solves 3 problems at once</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Requires ongoing manual scanning/logging</li>
-                                <li>People stop after 2 uses</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Freemium, grocery partner affiliates</td>
-                        <td class="effort">Medium</td>
-                    </tr>
-                    <!-- 18 -->
-                    <tr data-status="dropped">
-                        <td>18</td>
-                        <td>
-                            <div class="idea-name">Group Call</div>
-                            <div class="one-liner">Kill group chat planning spirals</div>
-                            <div class="category-tag">Social / Productivity</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Create a decision with options. Everyone votes privately. Deadline hits. Done. No "I'm fine with anything." Works for restaurants, trips, movie nights.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Everyone relates to this pain</li>
-                                <li>Simple concept</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Doodle / When2Meet exist</li>
-                                <li>Niche frequency of use</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Freemium</td>
-                        <td class="effort">Low</td>
-                    </tr>
-                    <!-- 19 -->
-                    <tr data-status="dropped">
-                        <td>19</td>
-                        <td>
-                            <div class="idea-name">Didn't I Already Buy This?</div>
-                            <div class="one-liner">Household consumption pattern tracker</div>
-                            <div class="category-tag">Household / Utility</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Logs household items, learns your consumption patterns. "You usually buy dish soap every 6 weeks. It's been 7." Prevents duplicate purchases and missed essentials.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Everyone has duplicate toothpaste</li>
-                                <li>Savings add up</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Requires manual effort to maintain</li>
-                                <li>People won't sustain the habit</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Freemium, retail partnerships</td>
-                        <td class="effort">Medium</td>
-                    </tr>
-                    <!-- 20 -->
-                    <tr data-status="dropped">
-                        <td>20</td>
-                        <td>
-                            <div class="idea-name">What Did We Decide?</div>
-                            <div class="one-liner">Conversation recorder &amp; summarizer</div>
-                            <div class="category-tag">Productivity / Utility</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Tap record before important conversations (doctor, landlord, customer service). Transcribes, summarizes key decisions, stores searchably.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Real pain — forgetting medical instructions, etc.</li>
-                                <li>High-stakes use cases</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Requires remembering to record — not organic</li>
-                                <li>Legal issues with recording consent</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Freemium</td>
-                        <td class="effort">Medium</td>
-                    </tr>
-                    <!-- 21 -->
-                    <tr data-status="dropped">
-                        <td>21</td>
-                        <td>
-                            <div class="idea-name">Ghosted or Busy?</div>
-                            <div class="one-liner">Follow-up reminder for unanswered messages</div>
-                            <div class="category-tag">Productivity / Social</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Flag messages you're waiting for replies on. App nudges you when it's time to follow up. Tracks outreach history so you know exactly when and how many times you reached out.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Real anxiety — "should I text again?"</li>
-                                <li>Useful for job applications, contractors, etc.</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Manual flagging required</li>
-                                <li>People won't sustain the habit</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Freemium</td>
-                        <td class="effort">Low-Medium</td>
-                    </tr>
-                    <!-- 22 -->
-                    <tr data-status="dropped">
-                        <td>22</td>
-                        <td>
-                            <div class="idea-name">Gift Genie</div>
-                            <div class="one-liner">Personalized gift recommendation engine</div>
-                            <div class="category-tag">Shopping / Social</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Input person details (age, interests, relationship, budget, past gifts) → get curated gift suggestions with buy links. Seasonal spikes drive engagement.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Seasonal demand spikes</li>
-                                <li>Natural affiliate monetization</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Infrequent use (holidays/birthdays only)</li>
-                                <li>Didn't spark interest</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Affiliate links</td>
-                        <td class="effort">Low-Medium</td>
-                    </tr>
-                    <!-- 23 -->
-                    <tr data-status="dropped">
-                        <td>23</td>
-                        <td>
-                            <div class="idea-name">Price Drop Stalker</div>
-                            <div class="one-liner">Social price watching with crowd counts</div>
-                            <div class="category-tag">Shopping / Social</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Set target prices for products. App watches + shows how many others are waiting for the same drop. Creates urgency and community.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Social proof / FOMO mechanic</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Honey / CamelCamelCamel adjacent</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Affiliate links</td>
-                        <td class="effort">Medium</td>
-                    </tr>
-                    <!-- 24 -->
-                    <tr data-status="dropped">
-                        <td>24</td>
-                        <td>
-                            <div class="idea-name">What's That Charge?</div>
-                            <div class="one-liner">Match mystery bank charges to actual purchases</div>
-                            <div class="category-tag">Finance / Utility</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Cross-references cryptic bank statement entries with email receipts and delivery tracking to tell you what you actually bought.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Universal annoyance</li>
-                                <li>Instant relief</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Requires bank + email access — trust barrier</li>
-                                <li>Niche pain point</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Freemium</td>
-                        <td class="effort">High</td>
-                    </tr>
-                    <!-- 25 -->
-                    <tr data-status="dropped">
-                        <td>25</td>
-                        <td>
-                            <div class="idea-name">Translate This Vibe</div>
-                            <div class="one-liner">Cultural context engine for travelers</div>
-                            <div class="category-tag">Travel / Culture</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Not language translation — cultural translation. "Is this rude here?" "How much should I tip?" "What does 'yeah maybe' actually mean?" A social survival guide.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Unique angle beyond phrasebooks</li>
-                                <li>Growing global mobility</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Infrequent use (travel only)</li>
-                                <li>Hard to build accurate cultural data</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Freemium, travel partnerships</td>
-                        <td class="effort">Medium-High</td>
-                    </tr>
-                    <!-- 26 -->
-                    <tr data-status="dropped">
-                        <td>26</td>
-                        <td>
-                            <div class="idea-name">Rewatch or Skip?</div>
-                            <div class="one-liner">Spoiler-free show recap for returning viewers</div>
-                            <div class="category-tag">Entertainment</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Forgot what happened in Season 2? Get a personalized, spoiler-safe recap calibrated to exactly which season you're about to start. No spoilers for seasons ahead.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Googling recaps gives spoilers — real pain</li>
-                                <li>Niche but passionate audience</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Content-heavy to build per show</li>
-                                <li>Infrequent use</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Freemium, streaming platform partnerships</td>
-                        <td class="effort">Medium-High (content creation)</td>
-                    </tr>
-                    <!-- 27 -->
-                    <tr data-status="dropped">
-                        <td>27</td>
-                        <td>
-                            <div class="idea-name">Plan My Weekend</div>
-                            <div class="one-liner">Local activity recommender by mood &amp; budget</div>
-                            <div class="category-tag">Local / Lifestyle</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Input city, budget, group size, vibe → get a mini-itinerary. Weather-aware. Pulls from events, restaurants, parks.</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Solves "we never do anything"</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Didn't spark interest</li>
-                                <li>Local data sourcing is hard</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Local business partnerships, affiliate</td>
-                        <td class="effort">Medium</td>
-                    </tr>
-                    <!-- 28 -->
-                    <tr data-status="dropped">
-                        <td>28</td>
-                        <td>
-                            <div class="idea-name">Mood Queue</div>
-                            <div class="one-liner">Cross-media mood-based recommendations</div>
-                            <div class="category-tag">Entertainment / Wellness</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Beyond streaming — mood-based recs for books, podcasts, music, YouTube. "I have 20 minutes and I'm stressed — recommend something."</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Broader than just streaming</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Overlap with Pick For Me</li>
-                                <li>Didn't stand out</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Affiliate links</td>
-                        <td class="effort">Medium</td>
-                    </tr>
-                    <!-- 29 -->
-                    <tr data-status="dropped">
-                        <td>29</td>
-                        <td>
-                            <div class="idea-name">Should I Buy This?</div>
-                            <div class="one-liner">Automated Reddit/review verdict for products</div>
-                            <div class="category-tag">Shopping / Utility</div>
-                        </td>
-                        <td><span class="badge badge-dropped">Dropped</span></td>
-                        <td>Share a product link → app pulls reviews from Reddit, Amazon, YouTube teardowns, gives a buy/skip verdict. Automates "let me check Reddit first."</td>
-                        <td>
-                            <ul class="pros">
-                                <li>Everyone does this manually already</li>
-                            </ul>
-                        </td>
-                        <td>
-                            <ul class="cons">
-                                <li>Didn't spark strong interest</li>
-                            </ul>
-                        </td>
-                        <td class="market">B2C</td>
-                        <td>Affiliate links</td>
-                        <td class="effort">Medium</td>
-                    </tr>
-                </tbody>
-            </table>
+                        </div>
+                    </div>
+                    <div class="card-mvp">
+                        <h4>MVP Wedge</h4>
+                        <p>"Tuck every recommendation and find it later by person, place, or moment."</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!-- ======================== CLUSTERS ======================== -->
+        <div class="tab-panel" id="panel-clusters">
+            <div class="table-wrap" style="max-height:none;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cluster</th>
+                            <th>Primary Concept</th>
+                            <th>Ideas Absorbed</th>
+                            <th>Why Combined</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="cluster-tag">Family Continuity</span></td>
+                            <td class="idea-name">InCase</td>
+                            <td>Legacy Vault, What Did We Decide?, Ghosted or Busy?, SubSense, What's That Charge?</td>
+                            <td>All address the meta-problem of "what happens to my family's information when I'm unavailable." Combining creates a single continuity product instead of fragmented utilities.</td>
+                            <td>Top 5 shortlist. Strongest combined concept.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="cluster-tag">Emotional Reset</span></td>
+                            <td class="idea-name">Safe Vent</td>
+                            <td>Emotional Release / Safe Vent App, Mood Queue</td>
+                            <td>Mood Queue's "I'm stressed — recommend something" becomes the reset phase after venting. Natural flow: express → release → reset.</td>
+                            <td>Top 5 shortlist. Original frontrunner.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="cluster-tag">Everyday Decisions</span></td>
+                            <td class="idea-name">PickWise</td>
+                            <td>Pick For Me, Just Tell Me, Should I?, Should I Buy This?, Rewatch or Skip?, Group Call</td>
+                            <td>Six separate ideas all solving "help me decide." One app that gives one confident answer is stronger than six niche tools.</td>
+                            <td>Top 5 shortlist. Largest cluster by idea count.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="cluster-tag">Parenting Lifecycle</span></td>
+                            <td class="idea-name">Outgrown</td>
+                            <td>Outgrown, Didn't I Already Buy This?, Same Vibe Less Money, Gift Genie</td>
+                            <td>Parents managing kid stuff — buying, selling, tracking, gifting — all collapses into one lifecycle marketplace for families.</td>
+                            <td>Top 5 shortlist. Strong marketplace angle.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="cluster-tag">Memory / Recall</span></td>
+                            <td class="idea-name">Tuck Recall Layer</td>
+                            <td>Where Was That?, parts of What Did We Decide?, Ghosted or Busy?</td>
+                            <td>All about saving and retrieving things from conversations. This is what Tuck already does — enrich it rather than build standalone.</td>
+                            <td>Top 5 shortlist. Feeds into Tuck backlog.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="cluster-tag">Shopping Utilities</span></td>
+                            <td>—</td>
+                            <td>Who's Cheaper?, Price Drop Stalker, Same Vibe Less Money</td>
+                            <td>Overlapping price comparison / shopping assistant ideas. None stood out individually.</td>
+                            <td>Archived. May fold into PickWise later if decision scope expands to purchases.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="cluster-tag">Local / Lifestyle</span></td>
+                            <td>—</td>
+                            <td>Is It Just Me?, Plan My Weekend, Leave By</td>
+                            <td>Hyperlocal utilities that each need critical mass. Too niche individually, no natural combination.</td>
+                            <td>Archived.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="cluster-tag">Finance Utilities</span></td>
+                            <td>—</td>
+                            <td>SubSense, Cancellation Bomb, What's That Charge?</td>
+                            <td>Bank-API-dependent finance tools. High effort, crowded space (Rocket Money, Truebill).</td>
+                            <td>Archived. Parts folded into InCase's life map.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- ======================== ARCHIVE ======================== -->
+        <div class="tab-panel" id="panel-archive">
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All Ideas</button>
+                <button class="filter-btn" data-filter="frontrunner">Frontrunner</button>
+                <button class="filter-btn" data-filter="potential">Has Potential</button>
+                <button class="filter-btn" data-filter="dropped">Dropped</button>
+                <button class="filter-btn" data-filter="tuck">Belongs in Tuck</button>
+            </div>
+            <div class="table-wrap">
+                <table id="ideas-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Idea</th>
+                            <th>Status</th>
+                            <th>What It Does</th>
+                            <th>Why It's Compelling</th>
+                            <th>Why It's Risky / Why Dropped</th>
+                            <th>Market</th>
+                            <th>Monetization</th>
+                            <th>MVP Effort</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="frontrunner-row" data-status="frontrunner">
+                            <td>1</td>
+                            <td><div class="idea-name">Emotional Release / Safe Vent App</div><div class="one-liner">Instant, private emotional pressure valve</div><div class="category-tag">Mental Health / Wellness</div></td>
+                            <td><span class="badge badge-frontrunner">★ Frontrunner</span><br><span class="badge badge-top5" style="margin-top:4px;">→ Safe Vent</span></td>
+                            <td>One-tap voice vent, virtual smash mode, type-into-the-void, mood shift — lets you express raw emotion privately in under 5 minutes with zero trace.</td>
+                            <td><ul class="pros"><li>Universal need — everyone has these moments</li><li>No competition in digital/immediate/expressive space</li><li>Works at the exact moment of pain</li><li>Two strong markets: workplace + schools</li><li>Real impact — especially for students</li><li>Came from a personal itch held for years</li></ul></td>
+                            <td><ul class="cons"><li>Emotional design is make-or-break</li><li>Trust/privacy is existential</li><li>Crisis edge cases with minors need psychologist input</li><li>COPPA/FERPA compliance for school market</li><li>First impression decides everything</li></ul></td>
+                            <td class="market">B2C (individuals), B2B (workplace wellness, schools, EAPs)</td>
+                            <td>Freemium, per-employee SaaS, per-student site license. <strong>No ads ever.</strong></td>
+                            <td class="effort">Medium-High</td>
+                        </tr>
+                        <tr data-status="potential">
+                            <td>2</td>
+                            <td><div class="idea-name">Legacy Vault</div><div class="one-liner">Digital afterlife vault + dead man's switch</div><div class="category-tag">Legacy / Security</div></td>
+                            <td><span class="badge badge-potential">Has Potential</span><br><span class="badge badge-top5" style="margin-top:4px;">→ InCase</span></td>
+                            <td>Set up encrypted vaults with messages, passwords, docs for loved ones. Dead man's switch triggers release if you stop checking in.</td>
+                            <td><ul class="pros"><li>Almost zero competition</li><li>Strong willingness to pay</li><li>Once set up, users never leave</li><li>Meaningful mission</li><li>Enterprise angle (employee offboarding)</li></ul></td>
+                            <td><ul class="cons"><li>Trust is THE barrier</li><li>Even big firms get breached</li><li>Uncomfortable to market (death planning)</li><li>Most people procrastinate forever</li></ul></td>
+                            <td class="market">B2C (individuals, families), B2B (estate planning, enterprise)</td>
+                            <td>Subscription ($4.99/mo), family plans</td>
+                            <td class="effort">High</td>
+                        </tr>
+                        <tr data-status="potential">
+                            <td>3</td>
+                            <td><div class="idea-name">Outgrown</div><div class="one-liner">Kid stuff marketplace by age &amp; size</div><div class="category-tag">Marketplace / Parenting</div></td>
+                            <td><span class="badge badge-potential">Has Potential</span><br><span class="badge badge-top5" style="margin-top:4px;">→ Outgrown</span></td>
+                            <td>Parents list outgrown kid items organized by age/size. Buyers filter by their child's current stage. Bundle model, structured listings, escrow.</td>
+                            <td><ul class="pros"><li>Constant demand — kids outgrow things weekly</li><li>Circular economy / sustainability</li><li>Saves parents hundreds per year</li><li>Hyper-organized vs. Craigslist/FB chaos</li></ul></td>
+                            <td><ul class="cons"><li>Risk of fraud</li><li>Marketplace chicken-and-egg</li><li>Parents churn when kids stop growing</li><li>Local density matters</li></ul></td>
+                            <td class="market">B2C (parents), local communities</td>
+                            <td>Transaction fees (10%), promoted listings</td>
+                            <td class="effort">Medium</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>4</td>
+                            <td><div class="idea-name">Pick For Me</div><div class="one-liner">Mood-based streaming / food / activity recommender</div><div class="category-tag">Entertainment / Decision</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span><br><span class="badge badge-top5" style="margin-top:4px;">→ PickWise</span></td>
+                            <td>Input your mood and context → get one cross-platform recommendation for what to watch, eat, or do.</td>
+                            <td><ul class="pros"><li>Wide surface area, daily habit potential</li><li>Affiliate monetization is natural</li><li>Decision fatigue is real and universal</li></ul></td>
+                            <td><ul class="cons"><li>Didn't spark a gut reaction</li><li>Google TV, Apple TV, JustWatch play adjacent</li><li>Getting recommendations actually good is hard</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Freemium, affiliate links</td>
+                            <td class="effort">Medium</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>5</td>
+                            <td><div class="idea-name">Should I?</div><div class="one-liner">Crowdsourced quick-opinion polls</div><div class="category-tag">Social / Decision</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span><br><span class="badge badge-top5" style="margin-top:4px;">→ PickWise</span></td>
+                            <td>Post a quick question with options. Get anonymous community votes + AI analysis in under 60 seconds.</td>
+                            <td><ul class="pros"><li>Easiest MVP of all ideas</li><li>Built-in viral/social mechanics</li><li>Dopamine loop for voters</li></ul></td>
+                            <td><ul class="cons"><li>Community chicken-and-egg problem</li><li>Didn't feel big enough</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Brand partnerships, affiliate links</td>
+                            <td class="effort">Low</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>6</td>
+                            <td><div class="idea-name">SubSense</div><div class="one-liner">Subscription usage intelligence</div><div class="category-tag">Finance / Utility</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span></td>
+                            <td>Auto-detect all recurring charges, track actual usage, monthly report on wasted subscriptions.</td>
+                            <td><ul class="pros"><li>Instant tangible value</li><li>Strong monetization (affiliates + B2B)</li></ul></td>
+                            <td><ul class="cons"><li>Rocket Money / Truebill already here</li><li>Bank API integration is complex</li></ul></td>
+                            <td class="market">B2C, B2B</td>
+                            <td>Affiliates, premium tier</td>
+                            <td class="effort">High</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>7</td>
+                            <td><div class="idea-name">Split the Blame</div><div class="one-liner">Household chore fairness tracker</div><div class="category-tag">Household / Social</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span></td>
+                            <td>Track who does what around the house. When the argument happens, open the app — just receipts.</td>
+                            <td><ul class="pros"><li>Funny, relatable, shareable concept</li><li>Viral potential</li></ul></td>
+                            <td><ul class="cons"><li>Requires manual logging — people stop</li><li>Could cause more fights than it solves</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Freemium</td>
+                            <td class="effort">Low</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>8</td>
+                            <td><div class="idea-name">Leave By</div><div class="one-liner">Smart "time to go" nudge</div><div class="category-tag">Productivity / Utility</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span></td>
+                            <td>Knows your calendar, prep time, live traffic, and weather. Tells you exactly when to leave.</td>
+                            <td><ul class="pros"><li>Zero new behavior required</li><li>Passive and automatic</li></ul></td>
+                            <td><ul class="cons"><li>Felt too small / utility</li><li>Google Maps partially does this</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Premium subscription</td>
+                            <td class="effort">Medium</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>9</td>
+                            <td><div class="idea-name">Who's Cheaper?</div><div class="one-liner">Real-time price comparison at the shelf</div><div class="category-tag">Shopping / Utility</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span></td>
+                            <td>Scan a barcode or snap a photo in-store. Instantly see if it's cheaper elsewhere.</td>
+                            <td><ul class="pros"><li>Natural trigger (about to spend money)</li><li>Instant value, no habit needed</li></ul></td>
+                            <td><ul class="cons"><li>Several apps already do this</li><li>Retailer API access is difficult</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Affiliate links</td>
+                            <td class="effort">Medium</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>10</td>
+                            <td><div class="idea-name">Same Vibe, Less Money</div><div class="one-liner">Visual dupe finder for expensive products</div><div class="category-tag">Shopping / Fashion</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span></td>
+                            <td>Share a link or photo of something expensive → app finds visually similar alternatives at lower price points.</td>
+                            <td><ul class="pros"><li>Dupe culture is already massive on TikTok</li><li>Natural trigger</li></ul></td>
+                            <td><ul class="cons"><li>TikTok creators already fill this gap manually</li><li>Visual matching accuracy is hard</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Affiliate links</td>
+                            <td class="effort">Medium-High</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>11</td>
+                            <td><div class="idea-name">Is It Just Me?</div><div class="one-liner">Anonymous local pulse check</div><div class="category-tag">Local / Utility</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span></td>
+                            <td>Is my internet slow or is it everyone? Hyperlocal, anonymous, real-time signal aggregation.</td>
+                            <td><ul class="pros"><li>Daily trigger</li><li>Passive data collection possible</li></ul></td>
+                            <td><ul class="cons"><li>Nextdoor, Twitter, DownDetector fill this loosely</li><li>Needs critical mass per neighborhood</li></ul></td>
+                            <td class="market">B2C, local businesses</td>
+                            <td>Local ads, premium features</td>
+                            <td class="effort">Medium</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>12</td>
+                            <td><div class="idea-name">Just Tell Me</div><div class="one-liner">One answer, no top-10 lists</div><div class="category-tag">Search / Utility</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span><br><span class="badge badge-top5" style="margin-top:4px;">→ PickWise</span></td>
+                            <td>Ask a product/recommendation question → get ONE answer with a 2-sentence reason.</td>
+                            <td><ul class="pros"><li>Google fatigue is real</li><li>Simple and satisfying concept</li></ul></td>
+                            <td><ul class="cons"><li>Getting recommendations right is hard</li><li>AI chatbots are moving into this space</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Affiliate links, premium</td>
+                            <td class="effort">Medium</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>13</td>
+                            <td><div class="idea-name">Cancellation Bomb</div><div class="one-liner">One-tap subscription canceller</div><div class="category-tag">Finance / Utility</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span></td>
+                            <td>Pick a subscription, tap cancel. App handles the emails, forms, phone calls, and retention runarounds.</td>
+                            <td><ul class="pros"><li>Rage-driven activation</li><li>Willingness to pay is high in the moment</li></ul></td>
+                            <td><ul class="cons"><li>Legal complexity per provider</li><li>Truebill / Rocket Money adjacent</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Per-cancellation fee or subscription</td>
+                            <td class="effort">High</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>14</td>
+                            <td><div class="idea-name">Plate Check</div><div class="one-liner">Instant used car gut check</div><div class="category-tag">Automotive / Utility</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span></td>
+                            <td>Enter plate or VIN → get accident history, recalls, fair market price, and trust score in 5 seconds.</td>
+                            <td><ul class="pros"><li>High-stakes moment, clear trigger</li><li>Simpler than Carfax</li></ul></td>
+                            <td><ul class="cons"><li>Carfax / AutoCheck dominate</li><li>Niche use case, infrequent need</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Per-check fee, premium tier</td>
+                            <td class="effort">Medium</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>15</td>
+                            <td><div class="idea-name">Owe You One</div><div class="one-liner">Favor ledger — track social debts</div><div class="category-tag">Social / Relationships</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span></td>
+                            <td>Track informal favors people do for you. Gentle nudges to reciprocate.</td>
+                            <td><ul class="pros"><li>Emotionally resonant concept</li><li>Makes you a better friend</li></ul></td>
+                            <td><ul class="cons"><li>Requires manual logging — people stop</li><li>Can feel transactional</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Freemium</td>
+                            <td class="effort">Low</td>
+                        </tr>
+                        <tr data-status="tuck">
+                            <td>16</td>
+                            <td><div class="idea-name">Where Was That?</div><div class="one-liner">Recommendation saver from conversations</div><div class="category-tag">Productivity</div></td>
+                            <td><span class="badge badge-tuck">Belongs in Tuck</span><br><span class="badge badge-top5" style="margin-top:4px;">→ Tuck Recall</span></td>
+                            <td>One place to dump every recommendation anyone gives you — restaurants, shows, books — by voice, text, or screenshot.</td>
+                            <td><ul class="pros"><li>Universal pain point</li><li>Simple and useful</li></ul></td>
+                            <td><ul class="cons"><li>This IS what Tuck does — not a separate app</li></ul></td>
+                            <td class="market">—</td>
+                            <td>Feature within Tuck</td>
+                            <td class="effort">Low (Tuck enhancement)</td>
+                        </tr>                        <tr data-status="dropped">
+                            <td>17</td>
+                            <td><div class="idea-name">Fridge Run</div><div class="one-liner">Track food, expiry dates, recipes</div><div class="category-tag">Food / Household</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span></td>
+                            <td>Snap a photo of your fridge or scan receipts. Tracks what you have, estimates expiry, suggests recipes.</td>
+                            <td><ul class="pros"><li>Everyone wastes food and feels guilty</li><li>Solves 3 problems at once</li></ul></td>
+                            <td><ul class="cons"><li>Requires ongoing manual scanning/logging</li><li>People stop after 2 uses</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Freemium, grocery partner affiliates</td>
+                            <td class="effort">Medium</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>18</td>
+                            <td><div class="idea-name">Group Call</div><div class="one-liner">Kill group chat planning spirals</div><div class="category-tag">Social / Productivity</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span><br><span class="badge badge-top5" style="margin-top:4px;">→ PickWise</span></td>
+                            <td>Create a decision with options. Everyone votes privately. Deadline hits. Done.</td>
+                            <td><ul class="pros"><li>Everyone relates to this pain</li><li>Simple concept</li></ul></td>
+                            <td><ul class="cons"><li>Doodle / When2Meet exist</li><li>Niche frequency of use</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Freemium</td>
+                            <td class="effort">Low</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>19</td>
+                            <td><div class="idea-name">Didn't I Already Buy This?</div><div class="one-liner">Household consumption pattern tracker</div><div class="category-tag">Household / Utility</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span><br><span class="badge badge-top5" style="margin-top:4px;">→ Outgrown</span></td>
+                            <td>Logs household items, learns consumption patterns. Prevents duplicate purchases and missed essentials.</td>
+                            <td><ul class="pros"><li>Everyone has duplicate toothpaste</li><li>Savings add up</li></ul></td>
+                            <td><ul class="cons"><li>Requires manual effort to maintain</li><li>People won't sustain the habit</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Freemium, retail partnerships</td>
+                            <td class="effort">Medium</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>20</td>
+                            <td><div class="idea-name">What Did We Decide?</div><div class="one-liner">Conversation recorder &amp; summarizer</div><div class="category-tag">Productivity / Utility</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span><br><span class="badge badge-top5" style="margin-top:4px;">→ InCase / Tuck Recall</span></td>
+                            <td>Tap record before important conversations. Transcribes, summarizes key decisions, stores searchably.</td>
+                            <td><ul class="pros"><li>Real pain — forgetting medical instructions, etc.</li><li>High-stakes use cases</li></ul></td>
+                            <td><ul class="cons"><li>Requires remembering to record</li><li>Legal issues with recording consent</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Freemium</td>
+                            <td class="effort">Medium</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>21</td>
+                            <td><div class="idea-name">Ghosted or Busy?</div><div class="one-liner">Follow-up reminder for unanswered messages</div><div class="category-tag">Productivity / Social</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span><br><span class="badge badge-top5" style="margin-top:4px;">→ InCase / Tuck Recall</span></td>
+                            <td>Flag messages you're waiting for replies on. App nudges you when it's time to follow up.</td>
+                            <td><ul class="pros"><li>Real anxiety — "should I text again?"</li><li>Useful for job applications, contractors</li></ul></td>
+                            <td><ul class="cons"><li>Manual flagging required</li><li>People won't sustain the habit</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Freemium</td>
+                            <td class="effort">Low-Medium</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>22</td>
+                            <td><div class="idea-name">Gift Genie</div><div class="one-liner">Personalized gift recommendation engine</div><div class="category-tag">Shopping / Social</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span><br><span class="badge badge-top5" style="margin-top:4px;">→ Outgrown</span></td>
+                            <td>Input person details → get curated gift suggestions with buy links. Seasonal spikes drive engagement.</td>
+                            <td><ul class="pros"><li>Seasonal demand spikes</li><li>Natural affiliate monetization</li></ul></td>
+                            <td><ul class="cons"><li>Infrequent use (holidays/birthdays only)</li><li>Didn't spark interest</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Affiliate links</td>
+                            <td class="effort">Low-Medium</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>23</td>
+                            <td><div class="idea-name">Price Drop Stalker</div><div class="one-liner">Social price watching with crowd counts</div><div class="category-tag">Shopping / Social</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span></td>
+                            <td>Set target prices for products. App watches + shows how many others are waiting for the same drop.</td>
+                            <td><ul class="pros"><li>Social proof / FOMO mechanic</li></ul></td>
+                            <td><ul class="cons"><li>Honey / CamelCamelCamel adjacent</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Affiliate links</td>
+                            <td class="effort">Medium</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>24</td>
+                            <td><div class="idea-name">What's That Charge?</div><div class="one-liner">Match mystery bank charges to actual purchases</div><div class="category-tag">Finance / Utility</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span><br><span class="badge badge-top5" style="margin-top:4px;">→ InCase</span></td>
+                            <td>Cross-references cryptic bank statement entries with email receipts and delivery tracking.</td>
+                            <td><ul class="pros"><li>Universal annoyance</li><li>Instant relief</li></ul></td>
+                            <td><ul class="cons"><li>Requires bank + email access — trust barrier</li><li>Niche pain point</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Freemium</td>
+                            <td class="effort">High</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>25</td>
+                            <td><div class="idea-name">Translate This Vibe</div><div class="one-liner">Cultural context engine for travelers</div><div class="category-tag">Travel / Culture</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span></td>
+                            <td>Not language translation — cultural translation. "Is this rude here?" A social survival guide.</td>
+                            <td><ul class="pros"><li>Unique angle beyond phrasebooks</li><li>Growing global mobility</li></ul></td>
+                            <td><ul class="cons"><li>Infrequent use (travel only)</li><li>Hard to build accurate cultural data</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Freemium, travel partnerships</td>
+                            <td class="effort">Medium-High</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>26</td>
+                            <td><div class="idea-name">Rewatch or Skip?</div><div class="one-liner">Spoiler-free show recap for returning viewers</div><div class="category-tag">Entertainment</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span><br><span class="badge badge-top5" style="margin-top:4px;">→ PickWise</span></td>
+                            <td>Forgot what happened in Season 2? Get a personalized, spoiler-safe recap.</td>
+                            <td><ul class="pros"><li>Googling recaps gives spoilers — real pain</li><li>Niche but passionate audience</li></ul></td>
+                            <td><ul class="cons"><li>Content-heavy to build per show</li><li>Infrequent use</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Freemium, streaming partnerships</td>
+                            <td class="effort">Medium-High</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>27</td>
+                            <td><div class="idea-name">Plan My Weekend</div><div class="one-liner">Local activity recommender by mood &amp; budget</div><div class="category-tag">Local / Lifestyle</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span></td>
+                            <td>Input city, budget, group size, vibe → get a mini-itinerary. Weather-aware.</td>
+                            <td><ul class="pros"><li>Solves "we never do anything"</li></ul></td>
+                            <td><ul class="cons"><li>Didn't spark interest</li><li>Local data sourcing is hard</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Local business partnerships, affiliate</td>
+                            <td class="effort">Medium</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>28</td>
+                            <td><div class="idea-name">Mood Queue</div><div class="one-liner">Cross-media mood-based recommendations</div><div class="category-tag">Entertainment / Wellness</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span><br><span class="badge badge-top5" style="margin-top:4px;">→ Safe Vent</span></td>
+                            <td>Beyond streaming — mood-based recs for books, podcasts, music, YouTube. "I have 20 minutes and I'm stressed."</td>
+                            <td><ul class="pros"><li>Broader than just streaming</li></ul></td>
+                            <td><ul class="cons"><li>Overlap with Pick For Me</li><li>Didn't stand out</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Affiliate links</td>
+                            <td class="effort">Medium</td>
+                        </tr>
+                        <tr data-status="dropped">
+                            <td>29</td>
+                            <td><div class="idea-name">Should I Buy This?</div><div class="one-liner">Automated Reddit/review verdict for products</div><div class="category-tag">Shopping / Utility</div></td>
+                            <td><span class="badge badge-dropped">Dropped</span><br><span class="badge badge-top5" style="margin-top:4px;">→ PickWise</span></td>
+                            <td>Share a product link → app pulls reviews from Reddit, Amazon, YouTube teardowns, gives a buy/skip verdict.</td>
+                            <td><ul class="pros"><li>Everyone does this manually already</li></ul></td>
+                            <td><ul class="cons"><li>Didn't spark strong interest</li></ul></td>
+                            <td class="market">B2C</td>
+                            <td>Affiliate links</td>
+                            <td class="effort">Medium</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <div class="footer">
-            Brainstorm sessions: May 2–4, 2026 &nbsp;|&nbsp; 29 ideas explored &nbsp;|&nbsp; 1 frontrunner, 2 with potential, 26 dropped
+            Brainstorm sessions: May 2–4, 2026 &nbsp;|&nbsp; 29 ideas explored &nbsp;|&nbsp; 5 shortlist concepts &nbsp;|&nbsp; 8 cluster themes
         </div>
     </div>
 
     <script>
+        // Tab switching
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const panels = document.querySelectorAll('.tab-panel');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                panels.forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Archive filter buttons
         const filterBtns = document.querySelectorAll('.filter-btn');
         const rows = document.querySelectorAll('#ideas-table tbody tr');
-
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 filterBtns.forEach(b => b.classList.remove('active'));
